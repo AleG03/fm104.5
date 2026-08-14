@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="using Amazon S3 and CloudFront to set up smart redirects without maintaining a web server."><meta name="author" content="Alessandro Gallo"><link rel="author" href="https://blog.besharp.it/author/alessandro-gallo/"><meta property="og:title" content="Handling Multiple Domains Redirects Using Amazon S3 And Amazon CloudFront"><meta property="og:description" content="using Amazon S3 and CloudFront to set up smart redirects without maintaining a web server."><meta property="og:type" content="article"><meta property="og:url" content="https://alessandrogallo.eu.org/posts/handling-multiple-domains-redirects.html"><link rel="canonical" href="https://blog.besharp.it/handling-multiple-domains-redirects-using-amazon-s3-and-amazon-cloudfront/"><title>Handling Multiple Domains Redirects Using Amazon S3 And Amazon CloudFront | 104.5</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Handling Multiple Domains Redirects Using Amazon S3 And Amazon CloudFront","description":"using Amazon S3 and CloudFront to set up smart redirects without maintaining a web server.","datePublished":"September 12, 2024","author":{"@type":"Person","name":"Alessandro Gallo","sameAs":"https://blog.besharp.it/author/alessandro-gallo/"},"publisher":{"@type":"Organization","name":"Proud2beCloud by beSharp","url":"https://blog.besharp.it/"}}</script></head>
+<body><div class="noise"></div><div class="scanlines"></div><header class="site-header wrap"><a class="brand" href="../index.html" aria-label="104.5 home"><span>104</span>.5<small>STEREO CLOUD</small></a><nav><a href="../index.html">HOME</a><a href="../archive.html">ARCHIVE</a></nav><button class="sound-toggle" aria-label="Toggle alternate colour theme">◒</button></header><main class="post wrap"><a class="text-link back" href="../archive.html">← ARCHIVE</a><header class="post-header"><p class="eyebrow">EDGE · SEPTEMBER 12, 2024</p><h1>Handling Multiple Domains Redirects Using Amazon S3 And Amazon CloudFront</h1></header><article class="article-body"><h2>Introduction</h2>
+            <p>Ah, Yet Another "Amazon CloudFront + Amazon S3 Combo” Article For Web Hosting…”</p>
+            <p>Yes, It Is… But With A Twist That's Worth The Attention.</p>
+            <p>By Now, It Feels Like Every Cloud Enthusiast (and Their Pet Cat) Has Written A Blog Post About It.</p>
+            <p>But What If There Were A Few Tricks To Spice Things Up And Maybe Even Retire That Old Apache Once And For All?</p>
+            <p>In This Article, We'll Explore How To Use Amazon S3 And Amazon CloudFront To Set Up Smart Redirects To Our Main Site Without Maintaining A Web Server.</p>
+            <p>We'll Also Examine How To Efficiently Use Amazon S3 Metadata To Ensure That Users Are Always Directed To The Latest Version Of Our Content.</p>
+            <p>Let's Dive Into The Topic!</p>
+
+            <h2>The Basics</h2>
+            <p>Before We Get Into The Serious Stuff, Let's Take A Quick Trip Down Memory Lane:</p>
+            <ul>
+                <li><strong>Amazon S3:</strong> Amazon S3 Is An Object Storage Service That Is Also Used To Host Static Websites, Serving HTML, CSS, JavaScript, And Image Files Directly In A Bucket.</li>
+                <li><strong>Amazon CloudFront Integration:</strong> Amazon CloudFront Enhances This Setup By Serving Content From Edge Locations Closer To The Users, Improving Load Times And Reducing Latency. It Also Allows For Custom Domain Names Via SSL/TLS Certificates.</li>
+            </ul>
+
+            <h2>The Challenges: Website Redirects</h2>
+            <p>Let's Suppose That Our Website Is Running Smoothly On Amazon S3, With CloudFront Ensuring It's Faster Than Ever. But What About Those Other Domain Names We've Accumulated Over Time?</p>
+            <p>Let's Say We Have Oldexample.com, Oldexample1.com, And A Few Others That All Need To Redirect To <em>Example.com</em>.</p>
+            <p>In A Traditional Setup With A Virtual Machine, We Could Easily Configure A Redirect In The Virtual Host Settings. However, Maintaining A VM Just For Redirects Adds Unnecessary Complexity And Cost.</p>
+            <p>Sure, Some DNS Services Let Us Create 301-302 Redirect Records, But This Approach Feels Like Taking The Easy Way Out, And Not Everyone Can Migrate To Those Services.</p>
+            <p>What About Setting Up A CNAME Record?</p>
+            <p>Unfortunately, That Doesn't Provide A True Redirect And Can Have Negative Implications For Our SEO.</p>
+            <p>Then, There's The Option To Use CloudFront Functions Or Lambda@Edge. Both Are Valid Choices: CloudFront Functions Are Fast And Cost-effective But Have A 10KB Limit, So It's Better Not To Fill Them Up Just With Redirects. Lambda@Edge Doesn't Have That Size Limitation, But It's Slower And Comes With A Higher Cost.</p>
+            <p>We Also Need To Maintain The Code For Both Solutions.</p>
+            <p>So, How Do We Implement These Redirects Without Falling Into DNS Purgatory Or Overcomplicating Our Infrastructure?</p>
+
+            <h2>The Solution</h2>
+            <p>Here's Where Things Get Interesting: What If We Put An Amazon CloudFront + Amazon S3 Setup In Front Of Our Existing Amazon CloudFront + Amazon S3 Website?</p>
+            <p>It May Sound Weird, But Believe Us, It Works! Here's How:</p>
+            <ol>
+                <li>Create A New Amazon S3 Bucket And Enable Website Hosting, Configuring It To Redirect To Our Main Site.</li>
+                <li>In The Amazon S3 Website Hosting Settings, Set The Redirect To Our Primary Domain (e.g., Example.com).</li>
+                <li>Launch A New Amazon CloudFront Distribution. Under Alternate Domain Names (CNAMEs), Add All Our Legacy Domains, Such As <em>Oldexample.com</em> And <em>Oldexample1.com</em>.</li>
+                <li>Set The New Amazon S3 Bucket Endpoint As The Origin For This New Amazon CloudFront Distribution.</li>
+                <li>Configure Cache, Cookie Policies, And CORS Settings As Needed.</li>
+            </ol>
+
+            <img src="../assets/blog/s3-redirects/redirect_setup.png" alt="S3 redirect setup" loading="lazy" decoding="async">
+
+            <p>Voilà! All Traffic From The Old Domains Will Now Redirect To Our New Site Without The Hassle Of Managing Any Virtual Hosts Or Complicated Infrastructure.</p>
+
+            <h3>Bonus Tip - Consistently Use Of WWW For SEO</h3>
+            <p>Consistency Is Key In SEO, And Maintaining A Uniform URL Structure Can Be Tricky. To Ensure Our URLs Stay SEO-friendly, We Can Use The Amazon S3 Website Hosting Option To Always Redirect To The "www" Version Of Our Domain.</p>
+            <p>It's A Small Change, But It Makes A Big Difference!</p>
+
+            <h2>Amazon S3 Metadata Management</h2>
+            <p>Now Let's Dive Into How To Granularly Manage Redirects For Paths And Files.</p>
+            <p>Let's Say We Need To Manage Multiple Versions Of Our Product, And Each Version Lives In A Folder (/v1.0/, /v2.0/ ). When A New Version Is Released, We Want Users To Be Redirected To The Latest Version Without The Headache Of Constantly Updating Links Or Maintaining A List Of Redirects. This Is Where The Amazon S3 Metadata Field <em>X-amz-website-redirect-location</em> Comes To Aid.</p>
+
+            <h3>Use Case</h3>
+            <p>Consider This Scenario: We Have Versioned Directories For Our Product</p>
+            <ul>
+                <li>/v1.0/</li>
+                <li>/v2.0/</li>
+                <li>/v3.0/ (the Latest Version)</li>
+            </ul>
+            <p>We Want Anyone Visiting /latest/ To Be Redirected To /v3.0/, And When We Release /v4.0/, We Want To Update That Redirect Effortlessly.</p>
+
+            <h3>Solution</h3>
+            <p>To Achieve This, Create A Placeholder Object At /latest/ (this Can Be An Empty Object Or A Folder). Then, In The Metadata Section Of The S3 Object's Properties, Set A New Key:</p>
+            <ul>
+                <li><strong>Key:</strong> X-amz-website-redirect-location</li>
+                <li><strong>Value:</strong> /v3.0/ (or Whatever The Latest Version Is)</li>
+            </ul>
+            <p>When We Release A New Version (e.g., /v4.0/), Simply Update The Metadata To Point To /v4.0/. This Way, Users Accessing /latest/ Will Always Be Redirected To The Freshest Version Of Our Content.</p>
+
+            <img src="../assets/blog/s3-redirects/metadata.png" alt="S3 Metadata Configuration" loading="lazy" decoding="async">
+
+            <h3>Setting Up For External Redirects</h3>
+            <p>Sometimes, We Might Want Our "latest" Redirect To Point To An External Service Or Even A Different Domain. No Problem, <em>X-amz-website-redirect-location</em> Handles External Redirects Just As Easily. For Example, If Our Newest Version Is Hosted On A Different Domain, Simply Set The Redirect To <code>Https://newexample.com/v4.0/</code>.</p>
+
+            <h3>Bonus Tip - Automating The Process</h3>
+            <p>While Manually Updating The Redirect Metadata Each Time We Release A New Version Is Simple Enough, We Might Want To Automate This For Large-scale Projects. We Can Use AWS SDKs Or The AWS CLI To Automate Updating The X-amz-website-redirect-location For Every New Release. Here's An Example Of How We Could Update The Metadata With The AWS CLI:</p>
+            <pre><code>aws s3api put-object \ 
+--bucket your-bucket-name \ 
+--key latest/ \ 
+--website-redirect-location /v4.0/</code></pre>
+            <p>By Incorporating This Into Our CI/CD Pipeline, We Can Ensure That The Redirect To The Latest Version Is Always Up-to-date As Part Of Our Release Process.</p>
+
+            <h2>Wrap-Up</h2>
+            <p>There We Have It: Amazon S3 Web Hosting With Amazon CloudFront, But With Some Unexpected Tricks Up Its Sleeve! From Managing Multiple Domain Redirects To Keeping Our Users Pointed To The Latest Product Versions, We've Shown How To Leverage The Powerful Combination Of Amazon S3 And Amazon CloudFront In A Serverless, Efficient Way.</p>
+            <p>No Servers, No Complex Infrastructure, Just A Smart Use Of AWS's Capabilities To Keep Our Sites And Users Up-to-date And Lightning Fast.</p>
+            <p>The Key Takeaways:</p>
+            <ul>
+                <li>Amazon CloudFront + Amazon S3 Can Handle More Than Just Static Site Hosting; It's Also A Great Solution For Simplifying Redirects.</li>
+                <li><em>X-amz-website-redirect-location</em> Allows For Seamless Versioning And External Redirects Without Needing Complicated Functions Or Scripts.</li>
+            </ul>
+            <p>So Next Time Someone Says, "Oh, Another Amazon CloudFront + Amazon S3 Post," We Can Show Them This And Say, "Yes, But This One's Different!"</p></article></main><footer class="wrap"><p>© 2026 ALESSANDRO GALLO</p><p>NO COOKIES.</p></footer><script src="../js/main.js"></script></body></html>
