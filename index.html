@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,8 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -47,13 +47,21 @@
       <small>STEREO CLOUD</small>
     </a>
 
-    <nav>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+      aria-label="Open navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="site-nav">
       <a class="active" href="index.html">HOME</a>
       <a href="#writing">WRITING</a>
       <a href="#about">ABOUT</a>
       <a href="#signal">SIGNAL LOG</a>
       <a href="archive.html">ARCHIVE</a>
     </nav>
+
 
     <button class="sound-toggle" aria-label="Toggle alternate colour theme">◒</button>
   </header>
@@ -191,16 +199,8 @@
 
           <label class="term-input-line" for="term-command">
             <em>~</em>
-            <input
-              id="term-command"
-              class="term-input"
-              type="text"
-              name="term-command"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              aria-label="Terminal command"
-            >
+            <input id="term-command" class="term-input" type="text" name="term-command" autocomplete="off"
+              autocapitalize="off" spellcheck="false" aria-label="Terminal command">
           </label>
         </div>
       </div>
@@ -214,4 +214,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

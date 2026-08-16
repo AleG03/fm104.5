@@ -21,6 +21,53 @@ function initTheme() {
   });
 }
 
+function initNav() {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.site-nav-toggle');
+  const nav = document.querySelector('#site-nav');
+  const navLinks = nav ? nav.querySelectorAll('a') : [];
+  const media = window.matchMedia('(max-width: 760px)');
+
+  if (!header || !toggle || !nav) return;
+
+  const closeNav = () => {
+    header.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+  };
+
+
+  const openNav = () => {
+    header.classList.add('nav-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close navigation menu');
+  };
+
+
+  toggle.addEventListener('click', () => {
+    const isOpen = header.classList.contains('nav-open');
+
+    if (isOpen) {
+      closeNav();
+      return;
+    }
+
+    openNav();
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (media.matches) closeNav();
+    });
+  });
+
+  media.addEventListener('change', event => {
+    if (!event.matches) closeNav();
+  });
+
+  closeNav();
+}
+
 function initClock() {
   const clock = document.querySelector('#on-air-time');
 
@@ -172,5 +219,6 @@ function initTerminal() {
 }
 
 initTheme();
+initNav();
 initClock();
 initTerminal();
