@@ -779,7 +779,14 @@ body.theme-dark .hero-art {
   }
 
   .hero-art p {
-    display: none;
+    display: block;
+    right: 14px;
+    bottom: 14px;
+    font-size: 10px;
+  }
+
+  .hero-art p strong {
+    font-size: 30px;
   }
 }
 
