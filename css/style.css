@@ -101,6 +101,7 @@ nav {
   justify-content: center;
   width: 31px;
   height: 31px;
+  padding: 0;
   border: 1px solid currentColor;
   border-radius: 50%;
   color: var(--ink);
@@ -108,38 +109,73 @@ nav {
   cursor: pointer;
 }
 
-.site-nav-toggle span {
-  position: absolute;
-  width: 13px;
-  height: 1px;
-  border-radius: 999px;
-  background: currentColor;
-  transition: transform .18s ease, opacity .18s ease;
+.burger-icon {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
 }
 
-.site-nav-toggle span:nth-child(1) {
-  transform: translateY(-4px);
+.burger-layer,
+.burger-icon path {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.site-nav-toggle span:nth-child(2) {
-  transform: translateY(0);
+.burger-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .22s ease, opacity .18s ease;
 }
 
-.site-nav-toggle span:nth-child(3) {
-  transform: translateY(4px);
+.burger-icon .sesame {
+  stroke-width: 1.3;
+  opacity: .62;
 }
 
-.site-header.nav-open .site-nav-toggle span:nth-child(1) {
-  transform: rotate(45deg);
+.burger-lettuce path {
+  stroke-width: 2.15;
 }
 
-.site-header.nav-open .site-nav-toggle span:nth-child(2) {
+.burger-patty path {
+  stroke-width: 2.95;
+}
+
+.burger-bottom path:last-child {
+  stroke-width: 2.6;
+}
+
+.site-nav-toggle:hover .burger-top {
+  transform: translateY(-.25px);
+}
+
+.site-nav-toggle:hover .burger-bottom {
+  transform: translateY(.25px);
+}
+
+.site-header.nav-open .burger-top {
+  transform: translateY(-1.8px) scaleX(.985);
+}
+
+.site-header.nav-open .burger-bottom {
+  transform: translateY(1.8px) scaleX(.985);
+}
+
+.site-header.nav-open .burger-lettuce {
+  transform: translateY(-2.6px) scaleX(.96);
   opacity: 0;
 }
 
-.site-header.nav-open .site-nav-toggle span:nth-child(3) {
-  transform: rotate(-45deg);
+.site-header.nav-open .burger-patty {
+  transform: translateY(2.4px) scaleX(.96);
+  opacity: 0;
 }
+
+
+
+
 
 .sound-toggle {
   border: 1px solid var(--ink);
