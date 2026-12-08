@@ -9,3 +9,5 @@ _site/
 /vendor
 .DS_Store
 Gemfile.lock
+# Local drafts, never published
+drafts/

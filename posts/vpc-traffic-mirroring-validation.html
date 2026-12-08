@@ -5,13 +5,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.">
+        content="Shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.">
     <meta name="author" content="Alessandro Gallo">
     <meta property="og:title"
         content="Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring">
     <meta property="og:description"
-        content="shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.">
+        content="Shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.">
     <meta property="og:type" content="article">
+    <meta property="og:url" content="https://alessandrogallo.eu.org/posts/vpc-traffic-mirroring-validation.html">
+    <meta property="og:image" content="https://alessandrogallo.eu.org/assets/blog/vpc-mirroring/final_diagram.png">
     <link rel="canonical"
         href="https://blog.besharp.it/beyond-staging-validating-code-with-real-production-traffic-using-amazon-vpc-traffic-mirroring/">
     <title>Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring | 104.5
@@ -22,11 +24,13 @@
         href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="alternate" type="application/rss+xml" title="104.5" href="../feed.xml">
     <script
-        type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring","description":"shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.","datePublished":"July 15, 2025","author":{"@type":"Person","name":"Alessandro Gallo","sameAs":"https://blog.besharp.it/author/alessandro-gallo/"},"publisher":{"@type":"Organization","name":"Proud2beCloud by beSharp","url":"https://blog.besharp.it/"}}</script>
+        type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring","description":"shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.","datePublished":"2025-07-15","author":{"@type":"Person","name":"Alessandro Gallo","sameAs":["https://www.linkedin.com/in/alessandro-gallo-cassarino/","https://github.com/beAle01","https://blog.besharp.it/author/alessandro-gallo/"]},"publisher":{"@type":"Organization","name":"Proud2beCloud by beSharp","url":"https://blog.besharp.it/"}}</script>
 </head>
 
 <body>
+    <script>if((localStorage.getItem('fm1045-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.body.classList.add('theme-dark')</script>
     <div class="noise"></div>
     <div class="scanlines"></div>
     <header class="site-header wrap"><a class="brand" href="../index.html"
@@ -68,140 +72,91 @@
         <nav id="site-nav"><a href="../index.html">HOME</a><a href="../archive.html">ARCHIVE</a></nav><button
             class="sound-toggle" aria-label="Toggle alternate colour theme">◒</button>
     </header>
-    <main class="post wrap"><a class="text-link back" href="../archive.html">← ARCHIVE</a>
+    <main class="post wrap"><a class="text-link back" href="../archive.html">BACK TO ARCHIVE</a>
         <header class="post-header">
-            <p class="eyebrow">ARCHITECTING · JULY 15, 2025</p>
+            <p class="eyebrow">ARCHITECTING / JULY 15, 2025</p>
             <h1>Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring</h1>
+            <p class="source">Originally published on <a href="https://blog.besharp.it/beyond-staging-validating-code-with-real-production-traffic-using-amazon-vpc-traffic-mirroring/">Proud2beCloud</a>, the beSharp blog.</p>
         </header>
         <article class="article-body">
-            <p>We've All Been There: Unit Tests Are Green, Integration Tests Pass With Flying Colors, And Even The Most
-                Rigorous Synthetic Load Tests Show The New Code Is Ready. Confidence Is High. Yet, A Persistent Question
-                Often Lingers In The Background:</p>
-            <p><em>"What Will Happen With Real Users? With Their Messy, Unpredictable,
-                    I-didn't-even-know-the-API-could-do-that Kind Of Traffic?"</em></p>
+            <p>We've all been there: Unit tests are green, integration tests pass with flying colors, and even the most rigorous synthetic load tests show the new code is ready. Confidence is high. Yet, a persistent question often lingers in the background:</p>
+            <p><em>"What will happen with real users? With their messy, unpredictable, I-didn't-even-know-the-API-could-do-that kind of traffic?"</em></p>
 
-            <img src="../assets/blog/vpc-mirroring/intro.jpg" alt="Beyond Staging: VPC Traffic Mirroring Intro"
-                decoding="async">
-
-            <p>That Question Was Particularly Resonant For Us. We Had Just Completed A Significant Refactoring Of A
-                Critical Application, The Kind Whose Slightest Hiccup Sends Ripples Across The Business.</p>
+            <p>That question was particularly resonant for us. We had just completed a significant refactoring of a critical application, the kind whose slightest hiccup sends ripples across the business.</p>
 
             <h2>The Scenario: Our Production Architecture</h2>
-            <p>Our Setup Is A Common AWS Pattern: An AWS Application Load Balancer Distributes Traffic Across A Fleet Of
-                Amazon EC2 Instances Running Our Service. The Service's Main Job Is To Query A MongoDB Database And
-                Return Results.</p>
+            <p>Our setup is a common AWS pattern: an AWS Application Load Balancer distributes traffic across a fleet of Amazon EC2 instances running our service. The service's main job is to query a MongoDB database and return results.</p>
 
             <img src="../assets/blog/vpc-mirroring/production_diagram.png"
                 alt="Simplified diagram of the production flow" loading="lazy" decoding="async">
 
             <h2>The "What If": Replicating Production Without Risk</h2>
-            <p>The Concern Sparked A Caffeine-fueled Brainstorming Session. "What If," Someone Proposed, "we Could
-                Transparently Shadow Live Production Traffic And Send It To Our New Code, Completely Isolated From The
-                Actual Production Environment?"</p>
-            <p>While Ambitious, AWS Offers A Capability Adaptable To This Challenge: <strong>Amazon VPC Traffic
-                    Mirroring</strong>.</p>
-            <p>Here's The Concept: Amazon VPC Traffic Mirroring Acts Like A One-way Mirror For The Network. Production
-                Traffic Flows Normally On One Side, Handling Real User Requests Without Interruption. On The Other Side,
-                An Exact Copy Of That Traffic Is Sent To A Designated Target, Like An AWS Network Load Balancer Or A
-                Network Interface. The Critical Detail Is How It Sends This Copy. The Mirrored Packets Are Encapsulated
-                In VXLAN, A Network Virtualization Protocol That Wraps Layer-2 Ethernet Frames Into UDP Packets For
-                Transport Across IP Networks. This Prevents Them From Being Treated As Regular Network Traffic And
-                Interfering With Anything. However, It Also Means Our Test Application Can't Process These VXLAN Packets
-                As Standard HTTP Requests.</p>
-            <p>To Bridge This Gap, We Needed An Utility To:</p>
+            <p>The concern sparked a caffeine-fueled brainstorming session. "What if," someone proposed, "we could transparently shadow live production traffic and send it to our new code, completely isolated from the actual production environment?"</p>
+            <p>While ambitious, AWS offers a capability adaptable to this challenge: <strong>Amazon VPC Traffic Mirroring</strong>.</p>
+            <p>Here's the concept: Amazon VPC Traffic Mirroring acts like a one-way mirror for the network. Production traffic flows normally on one side, handling real user requests without interruption. On the other side, an exact copy of that traffic is sent to a designated target, like an AWS Network Load Balancer or a network interface. The critical detail is how it sends this copy. The mirrored packets are encapsulated in VXLAN, a network virtualization protocol that wraps layer-2 Ethernet frames into UDP packets for transport across IP networks. This prevents them from being treated as regular network traffic and interfering with anything. However, it also means our test application can't process these VXLAN packets as standard HTTP requests.</p>
+            <p>To bridge this gap, we needed an utility to:</p>
             <ul>
-                <li>Receive The VXLAN-encapsulated Packets.</li>
-                <li>Unwrap Them To Extract The Original Production Requests.</li>
-                <li>Forward The Raw Requests To Our Test Environment.</li>
+                <li>Receive the VXLAN-encapsulated packets.</li>
+                <li>Unwrap them to extract the original production requests.</li>
+                <li>Forward the raw requests to our test environment.</li>
             </ul>
-            <p>With This Approach, The Production Flow Remains Untouched And Unaware, While Our Test Environment
-                Receives A Real-time, Risk-free Replica Of Live Traffic. It Wasn't A Turnkey Solution, But With The
-                Right Tooling For Decapsulation, It Was A Powerful And Safe Way To Validate Our New Code Against
-                Reality.</p>
+            <p>With this approach, the production flow remains untouched and unaware, while our test environment receives a real-time, risk-free replica of live traffic. It wasn't a turnkey solution, but with the right tooling for decapsulation, it was a powerful and safe way to validate our new code against reality.</p>
 
             <h2>Building Our Doppelgänger Environment</h2>
-            <p>With A Clear Strategy, We Got To Work.</p>
-            <p><strong>First, We Built An Isolated Replica.</strong> We Provisioned A Complete, Parallel Stack: New
-                Amazon EC2 Instances Running The Refactored Code, A Dedicated "shadow" AWS Application Load Balancer,
-                And A Fresh MongoDB Instance Seeded With A Recent Production Snapshot. This Was Our High-fidelity
-                Testing Ground.</p>
-            <p><strong>Second, We Deployed Our Mirroring Environment.</strong> We Set Up An AWS Network Load Balancer In
-                Front Of An AWS Auto Scaling Group Of Amazon EC2 Instances. On These Instances, We Installed A
-                Lightweight Open-source Tool (<a href="https://github.com/beAle01/traffic-mirroring" target="_blank"
-                    rel="noopener">Like This One</a>) To Handle The VXLAN Decapsulation And Forward The Traffic To Our
-                Shadow AWS ALB. This Gateway Was The Bridge Between The Mirrored World And Our Test Environment.</p>
-            <p><strong>Third, We Identified The Traffic Source.</strong> We Identified The Network Interfaces (ENIs) Of
-                Our Production Amazon EC2 Instances As The Mirror Source. This Is Where The Traffic We Wanted To Copy
-                Originated.</p>
-            <p>We Didn't Need To Mirror All Traffic; Operational Chatter Would Only Add Noise And Cost. Our Service
-                Operates On Port 8080, So We Created A Simple <strong>Mirror Filter</strong>: "Only Mirror TCP Traffic
-                Destined For Port 8080." This Focused Our Experiment And, Crucially, Helped Manage Costs.</p>
+            <p>With a clear strategy, we got to work.</p>
+            <p><strong>First, we built an isolated replica.</strong> We provisioned a complete, parallel stack: new Amazon EC2 instances running the refactored code, a dedicated "shadow" AWS Application Load Balancer, and a fresh MongoDB instance seeded with a recent production snapshot. This was our high-fidelity testing ground.</p>
+            <p><strong>Second, we deployed our mirroring environment.</strong> We set up an AWS Network Load Balancer in front of an AWS Auto Scaling group of Amazon EC2 instances. On these instances, we installed a lightweight open-source tool (<a href="https://github.com/beAle01/traffic-mirroring" target="_blank"
+                    rel="noopener">like this one</a>) to handle the VXLAN decapsulation and forward the traffic to our shadow AWS ALB. This gateway was the bridge between the mirrored world and our test environment.</p>
+            <p><strong>Third, we identified the traffic source.</strong> We identified the network interfaces (ENIs) of
+                our production Amazon EC2 instances as the mirror source. This is where the traffic we wanted to copy
+                originated.</p>
+            <p>We didn't need to mirror all traffic; operational chatter would only add noise and cost. Our service operates on port 8080, so we created a simple <strong>Mirror Filter</strong>: "Only mirror TCP traffic destined for port 8080." This focused our experiment and, crucially, helped manage costs.</p>
 
             <img src="../assets/blog/vpc-mirroring/filter.png" alt="Mirror Filter Configuration" loading="lazy"
                 decoding="async">
 
-            <p>Finally, We Created A <strong>Mirror Session</strong> To Connect The Source, The Filter, And Our Gateway
-                Target. With The Configuration Complete, We Activated The Session.</p>
+            <p>Finally, we created a <strong>Mirror Session</strong> to connect the source, the filter, and our gateway target. With the configuration complete, we activated the session.</p>
 
             <img src="../assets/blog/vpc-mirroring/final_diagram.png"
                 alt="Diagram of the final architecture with traffic mirroring" loading="lazy" decoding="async">
 
-            <h2>The Moment Of Validation</h2>
-            <p>The Results Were Immediate And Illuminating. Watching Our CloudWatch Dashboards, We Saw The CPU And
-                Memory Metrics For The New Test Service Begin To Fluctuate, Perfectly Mimicking The Rhythm Of The
-                Production Environment. Our Shadow Application Was <strong>Alive</strong>, Processing A Real-time
-                Replica Of Production Load.</p>
+            <h2>The Moment of Validation</h2>
+            <p>The results were immediate and illuminating. Watching our CloudWatch dashboards, we saw the CPU and Memory metrics for the new test service begin to fluctuate, perfectly mimicking the rhythm of the production environment. Our shadow application was <strong>alive</strong>, processing a real-time replica of production load.</p>
 
             <img src="../assets/blog/vpc-mirroring/metrics.png" alt="CloudWatch metrics of the shadow application"
                 loading="lazy" decoding="async">
 
-            <p>This Is Where The True Value Emerged.</p>
-            <p>We Let The Mirror Run For A Full Day, Capturing A Complete Cycle Of Peak And Off-peak Traffic. Analyzing
-                The Application Logs And Database Metrics Revealed Two Critical Insights:</p>
+            <p>This is where the true value emerged.</p>
+            <p>We let the mirror run for a full day, capturing a complete cycle of peak and off-peak traffic. Analyzing the application logs and database metrics revealed two critical insights:</p>
             <ul>
-                <li><strong>A Subtle Query Bug:</strong> Our Refactored Code Had Inadvertently Introduced An N+1 Query
-                    Pattern. It Was Performant Enough To Fly Under The Radar In Synthetic Tests, But Under The Diverse
-                    Load Of Real Users, It Was Generating Thousands Of Small, Unnecessary Database Calls. This Would
-                    Have Been Nearly Impossible To Spot In A Traditional Staging Environment.</li>
-                <li><strong>Performance Confirmation:</strong> After We Fixed The Bug And Redeployed The Shadow Service,
-                    The New Metrics Provided Undeniable Proof: Our Refactor Was, In Fact, Significantly More Efficient.
-                    CPU Utilization Was Lower, And The Database Load Dropped Noticeably.</li>
+                <li><strong>A Subtle Query Bug:</strong> Our refactored code had inadvertently introduced an N+1 query pattern. It was performant enough to fly under the radar in synthetic tests, but under the diverse load of real users, it was generating thousands of small, unnecessary database calls. This would have been nearly impossible to spot in a traditional staging environment.</li>
+                <li><strong>Performance Confirmation:</strong> After we fixed the bug and redeployed the shadow service, the new metrics provided undeniable proof: our refactor was, in fact, significantly more efficient. CPU utilization was lower, and the database load dropped noticeably.</li>
             </ul>
 
-            <p>This Was The Crucial Shift: We Moved From Confident Assumptions To Concrete Proof, Validated Against
-                Real-world Chaos, All Without Ever Putting A Single User's Experience At Risk. The Subsequent Production
-                Deployment Was The Calmest, Most Confident One We'd Ever Done.</p>
+            <p>This was the crucial shift: we moved from confident assumptions to concrete proof, validated against real-world chaos, all without ever putting a single user's experience at risk. The subsequent production deployment was the calmest, most confident one we'd ever done.</p>
 
-            <h2>Key Takeaways From Traffic Mirroring</h2>
-            <p>This Technique Has Become A Cornerstone Of Our Strategy For High-stakes Deployments. It Doesn't Replace
-                Standard Testing, But Serves As The Ultimate Pre-flight Check.</p>
+            <h2>Key Takeaways from Traffic Mirroring</h2>
+            <p>This technique has become a cornerstone of our strategy for high-stakes deployments. It doesn't replace standard testing, but serves as the ultimate pre-flight check.</p>
 
-            <h3>Cost Management Is Crucial</h3>
-            <p>Mirroring Is Priced Per Gigabyte Of Traffic Processed. Be <em>Frugal</em>. Use Aggressive Filters And Run
-                Experiments For Specific, Limited Durations To Keep Costs In Check.</p>
+            <h3>Cost management is crucial</h3>
+            <p>Mirroring is priced per gigabyte of traffic processed. Be <em>frugal</em>. Use aggressive filters and run experiments for specific, limited durations to keep costs in check.</p>
 
-            <h3>Security Is Non-negotiable</h3>
-            <p>The Mirrored Traffic Is An Exact Copy Of Production Data. In Our Case, TLS Was Terminated At The
-                Production Load Balancer, Meaning The Mirrored Traffic Was Unencrypted. While Useful For Analysis, This
-                Demands That Your Shadow Environment Be In A Secure, Private, And Rigorously Controlled VPC.
-                <strong>Treat Mirrored Data With The Same Diligence As Production Data</strong>.
+            <h3>Security is non-negotiable</h3>
+            <p>The mirrored traffic is an exact copy of production data. In our case, TLS was terminated at the production load balancer, meaning the mirrored traffic was unencrypted. While useful for analysis, this demands that your shadow environment be in a secure, private, and rigorously controlled VPC.
+                <strong>Treat mirrored data with the same diligence as production data</strong>.
             </p>
 
-            <h3>A Finisher, Not A Replacement</h3>
-            <p>This Is A Late-stage Validation Tool, Not A Substitute For Proper Unit Tests, Integration Tests, And A
-                Solid Staging Environment. Think Of It As The Final Exam, Not The Homework.</p>
+            <h3>A finisher, not a replacement</h3>
+            <p>This is a late-stage validation tool, not a substitute for proper unit tests, integration tests, and a solid staging environment. Think of it as the final exam, not the homework.</p>
 
-            <p>Amazon VPC Traffic Mirroring Fundamentally Changed How We Manage Deployment Risk. It Bridged The Daunting
-                Gap Between Our Expectations And Production Reality. We Stopped Merely Hoping Our Code Would Perform
-                Under Pressure, We Gained The Ability To Know It Would.</p>
+            <p>Amazon VPC Traffic Mirroring fundamentally changed how we manage deployment risk. It bridged the daunting gap between our expectations and production reality. We stopped merely hoping our code would perform under pressure, we gained the ability to know it would.</p>
 
-            <p>Next Time You're Facing A Critical Launch, Ask Yourself: What If You Could See How The System Behaves
-                With Live Traffic, Before It Goes Live?</p>
+            <p>Next time you're facing a critical launch, ask yourself: what if you could see how the system behaves with live traffic, before it goes live?</p>
         </article>
     </main>
     <footer class="wrap">
         <p>© 2026 ALESSANDRO GALLO</p>
-        <p>NO COOKIES.</p>
+        <p><a href="https://www.linkedin.com/in/alessandro-gallo-cassarino/" rel="me">LINKEDIN</a> / <a href="https://github.com/beAle01" rel="me">GITHUB</a> / <a href="https://blog.besharp.it/author/alessandro-gallo/">PROUD2BECLOUD</a> / <a href="../feed.xml">RSS</a> / NO COOKIES.</p>
     </footer>
     <script src="../js/main.js"></script>
 </body>

@@ -95,14 +95,13 @@ function initTerminal() {
 
   const files = {
     'now.txt': [
-      'keeping things simple.',
-      'shipping things quietly.',
-      'documenting the useful bits.'
+      'working on AWS projects at beSharp.',
+      'writing here when something is worth sharing.'
     ],
     'why_104.5.txt': [
       'Why 104.5? Because where I live, 104.5 is the frequency of Virgin Radio, a rock station.',
       'It kept me company during my days in the kitchen, and on evening drives.',
-      'This little file is a quiet nod to that sound, that time, and that part of my life.'
+      'That is where the name comes from.'
     ]
   };
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>104.5</title>
+    <link>https://alessandrogallo.eu.org/</link>
+    <description>Alessandro Gallo writes about AWS and cloud infrastructure.</description>
+    <language>en</language>
+    <atom:link href="https://alessandrogallo.eu.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>My first re:Invent: what the recordings don't give you</title>
+      <link>https://alessandrogallo.eu.org/posts/my-first-reinvent.html</link>
+      <guid>https://alessandrogallo.eu.org/posts/my-first-reinvent.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A first-timer's week at AWS re:Invent 2026: the size of it, the agent launches, the labs, and the people no recording gives you back.</description>
+    </item>
+    <item>
+      <title>Beyond Staging: Validating Code With Real Production Traffic Using Amazon VPC Traffic Mirroring</title>
+      <link>https://alessandrogallo.eu.org/posts/vpc-traffic-mirroring-validation.html</link>
+      <guid>https://alessandrogallo.eu.org/posts/vpc-traffic-mirroring-validation.html</guid>
+      <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
+      <description>Shadowing live production traffic to validate new code in isolation using Amazon VPC Traffic Mirroring.</description>
+    </item>
+    <item>
+      <title>Handling Multiple Domains Redirects Using Amazon S3 And Amazon CloudFront</title>
+      <link>https://alessandrogallo.eu.org/posts/handling-multiple-domains-redirects.html</link>
+      <guid>https://alessandrogallo.eu.org/posts/handling-multiple-domains-redirects.html</guid>
+      <pubDate>Thu, 12 Sep 2024 00:00:00 +0000</pubDate>
+      <description>Using Amazon S3 and CloudFront to set up smart redirects without maintaining a web server.</description>
+    </item>
+  </channel>
+</rss>

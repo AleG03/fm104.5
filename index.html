@@ -5,8 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="104.5: cloud notes after midnight by Alessandro Gallo.">
+  <meta name="description" content="Alessandro Gallo writes about AWS and cloud infrastructure.">
   <meta name="author" content="Alessandro Gallo">
+  <meta property="og:title" content="104.5 | Cloud notes after midnight">
+  <meta property="og:description" content="Alessandro Gallo writes about AWS and cloud infrastructure.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alessandrogallo.eu.org/">
 
   <title>104.5 | Alessandro Gallo</title>
 
@@ -16,9 +20,11 @@
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="104.5" href="feed.xml">
 </head>
 
 <body>
+  <script>if((localStorage.getItem('fm1045-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.body.classList.add('theme-dark')</script>
   <div class="noise"></div>
   <div class="scanlines"></div>
 
@@ -65,7 +71,7 @@
       <a class="active" href="index.html">HOME</a>
       <a href="#writing">WRITING</a>
       <a href="#about">ABOUT</a>
-      <a href="#signal">SIGNAL LOG</a>
+      <a href="#signal">NOW</a>
       <a href="archive.html">ARCHIVE</a>
     </nav>
 
@@ -75,16 +81,16 @@
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="eyebrow">PAVIA, IT · EST. 2026</p>
+        <p class="eyebrow">PAVIA, IT / EST. 2026</p>
         <h1>
           CLOUD NOTES<br>
           <i>AFTER</i> MIDNIGHT<span>.</span>
         </h1>
         <p class="lede">
-          Notes on AWS, delivery, and infrastructure decisions. By
-          <strong>Alessandro Gallo</strong>, Cloud Consultant.
+          <strong>Alessandro Gallo.</strong><br>
+          AWS DevOps Specialist at beSharp
         </p>
-        <a class="button" href="#writing">TUNE IN <b>↓</b></a>
+        <a class="button" href="#writing">LATEST POSTS</a>
       </div>
 
       <div class="hero-art" aria-label="A city pop skyline at night">
@@ -101,66 +107,72 @@
 
     <section id="writing" class="wrap transmissions">
       <div class="section-head">
-        <p class="eyebrow">01 / LATEST TRANSMISSIONS</p>
-        <a href="archive.html">VIEW ARCHIVE ↗</a>
+        <p class="eyebrow">01 / LATEST POSTS</p>
+        <a href="archive.html">VIEW ARCHIVE</a>
       </div>
 
       <article class="featured">
-        <div class="post-number">001</div>
-
         <div class="post-copy">
-          <p class="tag">ARCHITECTING · 1 MIN READ</p>
-          <h2>Beyond staging: validating code with real production traffic.</h2>
+          <p class="tag">EVENTS / DEC 2026 / 7 MIN READ</p>
+          <h2>My first re:Invent: what the recordings don't give you.</h2>
           <p>
-            A practical look at using Amazon VPC Traffic Mirroring to validate
-            a critical refactor against real traffic, without putting live
-            workloads at risk.
+            A week in Las Vegas, from 40-minute walks between sessions
+            to the conversations no recording gives you back.
           </p>
-          <a class="text-link" href="posts/vpc-traffic-mirroring-validation.html">
-            READ TRANSMISSION <b>→</b>
+          <a class="text-link card-link" href="posts/my-first-reinvent.html">
+            READ POST
           </a>
         </div>
 
         <div class="post-art">
-          <small>LIVE<br>TRAFFIC</small>
+          <small>LAS<br>VEGAS</small>
         </div>
       </article>
 
       <div class="post-grid">
         <article class="small-post">
-          <p class="tag">EDGE · 3 MIN READ</p>
-          <h3>Handling multiple domains with S3 and CloudFront.</h3>
+          <p class="tag">ARCHITECTING / JUL 2025 / 5 MIN READ</p>
+          <h3>Beyond staging: validating code with real production traffic.</h3>
           <p>
-            A serverless, low-maintenance pattern for domain and path redirects.
+            Testing a big refactor against real production traffic with
+            Amazon VPC Traffic Mirroring, without touching production.
           </p>
-          <a href="posts/handling-multiple-domains-redirects.html">READ ↗</a>
+          <a class="card-link" href="posts/vpc-traffic-mirroring-validation.html">READ</a>
         </article>
 
         <article class="small-post magenta">
-          <p class="tag">SIGNAL · 2026</p>
-          <h3>Writing archive.</h3>
-          <p>Two published articles on traffic mirroring and AWS redirects.</p>
-          <a href="archive.html">OPEN ARCHIVE ↗</a>
+          <p class="tag">ELSEWHERE</p>
+          <h3>Find me elsewhere.</h3>
+          <p>I'm on LinkedIn, and my code is on GitHub. I also write for Proud2beCloud, the blog of beSharp, the company I work for. The posts here first appeared there.</p>
+          <ul class="link-list">
+            <li><a href="https://www.linkedin.com/in/alessandro-gallo-cassarino/" rel="me">LINKEDIN</a></li>
+            <li><a href="https://github.com/beAle01" rel="me">GITHUB</a></li>
+            <li><a href="https://blog.besharp.it/author/alessandro-gallo/">PROUD2BECLOUD</a></li>
+            <li><a href="feed.xml">RSS FEED</a></li>
+          </ul>
         </article>
       </div>
     </section>
 
     <section id="about" class="about-band">
       <div class="wrap about-grid">
-        <p class="eyebrow">02 / THE OPERATOR</p>
+        <p class="eyebrow">02 / ABOUT</p>
 
         <div>
           <h2>
-            Systems should feel<br>
-            like a late-night <i>station.</i>
+            I used to cook for a living.<br>
+            Now I cook in the <i>cloud.</i>
           </h2>
           <p>
-            Cloud Consultant at beSharp. I work on AWS platforms, deployment
-            pipelines, and cost-aware infrastructure. Before that, I cooked for
-            a living.
+            I'm on the infrastructure team at beSharp, an AWS Premier Tier Services
+            Partner. It's a consulting company, and in consulting you end up doing
+            a bit of everything. My work covers cloud governance, FinOps, platforms
+            on Amazon EKS, pipelines, networking and more. I started this blog to
+            have a space of my own for notes and ideas, and to share what I figure
+            out along the way.
           </p>
           <a class="button light" href="mailto:gc.ale03@gmail.com">
-            SAY HELLO <b>↗</b>
+            SAY HELLO
           </a>
         </div>
       </div>
@@ -168,17 +180,16 @@
 
     <section id="signal" class="wrap signal">
       <div class="section-head">
-        <p class="eyebrow">03 / SIGNAL LOG</p>
-        <p class="status"><span></span> RECEIVING</p>
+        <p class="eyebrow">03 / NOW</p>
+        <p class="status"><span></span> ON AIR</p>
       </div>
 
       <div class="signal-grid">
         <div class="now">
           <p class="tag">CURRENTLY</p>
           <h3>
-            Building systems<br>
-            that leave room<br>
-            to think.
+            What I'm<br>
+            into lately.
           </h3>
 
           <ul>
@@ -199,9 +210,8 @@
           <div class="term-output" aria-live="polite">
             <p>Available commands: help, ls, cat, clear</p>
             <p><em>~</em> cat now.txt</p>
-            <p>keeping things simple.</p>
-            <p>shipping things quietly.</p>
-            <p>documenting the useful bits.</p>
+            <p>working on AWS projects at beSharp.</p>
+            <p>writing here when something is worth sharing.</p>
           </div>
 
           <label class="term-input-line" for="term-command">
@@ -216,7 +226,7 @@
 
   <footer class="wrap">
     <p>© 2026 ALESSANDRO GALLO</p>
-    <p>NO COOKIES.</p>
+    <p><a href="https://www.linkedin.com/in/alessandro-gallo-cassarino/" rel="me">LINKEDIN</a> / <a href="https://github.com/beAle01" rel="me">GITHUB</a> / <a href="https://blog.besharp.it/author/alessandro-gallo/">PROUD2BECLOUD</a> / <a href="feed.xml">RSS</a> / NO COOKIES.</p>
   </footer>
 
   <script src="js/main.js"></script>

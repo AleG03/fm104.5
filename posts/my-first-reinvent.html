@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="A first-timer's week at AWS re:Invent 2026: the size of it, the agent launches, the labs, and the people no recording gives you back.">
+    <meta name="author" content="Alessandro Gallo">
+    <meta property="og:title" content="My first re:Invent: what the recordings don't give you">
+    <meta property="og:description"
+        content="A first-timer's week at AWS re:Invent 2026: the size of it, the agent launches, the labs, and the people no recording gives you back.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://alessandrogallo.eu.org/posts/my-first-reinvent.html">
+    <meta property="og:image" content="https://alessandrogallo.eu.org/assets/blog/my-first-reinvent/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>My first re:Invent: what the recordings don't give you | 104.5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="alternate" type="application/rss+xml" title="104.5" href="../feed.xml">
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"My first re:Invent: what the recordings don't give you","description":"A first-timer's week at AWS re:Invent 2026: the size of it, the agent launches, the labs, and the people no recording gives you back.","datePublished":"2026-12-08","author":{"@type":"Person","name":"Alessandro Gallo","sameAs":["https://www.linkedin.com/in/alessandro-gallo-cassarino/","https://github.com/beAle01","https://blog.besharp.it/author/alessandro-gallo/"]}}</script>
+</head>
+
+<body>
+    <script>if((localStorage.getItem('fm1045-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')document.body.classList.add('theme-dark')</script>
+    <div class="noise"></div>
+    <div class="scanlines"></div>
+    <header class="site-header wrap"><a class="brand" href="../index.html"
+            aria-label="104.5 home"><span>104</span>.5<small>STEREO CLOUD</small></a>
+        <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+            aria-label="Open navigation menu">
+            <svg class="burger-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <g class="burger-layer burger-top">
+                    <path d="M15.4 24c2.1-7.8 8.4-12.3 16.6-12.3S46.5 16.2 48.6 24" />
+                    <path d="M15.2 24h33.6" />
+                    <path class="sesame" d="M23.3 18.4l1.4-.9" />
+                    <path class="sesame" d="M31.2 16.9l1.4-.9" />
+                    <path class="sesame" d="M39.1 18.4l1.4-.9" />
+                </g>
+
+                <g class="burger-layer burger-lettuce">
+                    <path d="M17.1 30.2
+               C19.1 29.5, 21.1 31, 23.1 30.2
+               C25.1 29.5, 27.1 31, 29.1 30.2
+               C31.1 29.5, 33.1 31, 35.1 30.2
+               C37.1 29.5, 39.1 31, 41.1 30.2
+               C43.1 29.5, 45.1 31, 46.9 30.2" />
+                </g>
+
+                <g class="burger-layer burger-patty">
+                    <path d="M17 34.6h30" />
+                </g>
+
+                <g class="burger-layer burger-bottom">
+                    <path d="M16 40.3h32" />
+                    <path d="M16 40.3
+               C17.8 46, 23.4 49.2, 32 49.2
+               C40.6 49.2, 46.2 46, 48 40.3" />
+                </g>
+            </svg>
+        </button>
+
+
+        <nav id="site-nav"><a href="../index.html">HOME</a><a href="../archive.html">ARCHIVE</a></nav><button
+            class="sound-toggle" aria-label="Toggle alternate colour theme">◒</button>
+    </header>
+    <main class="post wrap"><a class="text-link back" href="../archive.html">BACK TO ARCHIVE</a>
+        <header class="post-header">
+            <p class="eyebrow">EVENTS / DECEMBER 8, 2026</p>
+            <h1>My first re:Invent: what the recordings don't give you</h1>
+        </header>
+        <article class="article-body">
+            <p>It's 5 a.m. on my first day in Las Vegas and I'm walking through the casino at the Venetian. I have nothing against gambling, but that's not why I'm there: my body is still on Italian time. The slot machines keep ringing under lights that never go off, and I get the feeling nobody around me knows what time it is either.</p>
+
+            <p>That's where I meet Derek, a stranger I'll never see again, who starts telling me, unprompted, about his failed marriage and his two kids. This, too, is Las Vegas.</p>
+
+            <img src="../assets/blog/my-first-reinvent/venetian-casino.jpg"
+                alt="The casino floor at the Venetian, under a painted ceiling and a crystal chandelier"
+                loading="lazy" decoding="async" width="1100" height="1100">
+
+            <p>I had landed the day before, after a 12-hour flight, with my colleagues from beSharp, the company I work for. We were there for <a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS re:Invent</a>, the annual Amazon Web Services conference, and it was my first time: five days of keynotes, launches and hundreds of technical sessions spread across the hotels on the Strip, the Venetian included.</p>
+
+            <p>By the end of the week I had attended at least 15 sessions, walked an average of 20,000 steps a day and slept about three hours a night. You can catch up on the sessions online, though. What stayed with me were the people and how those days felt, and no recording gives you that back.</p>
+
+            <h2>First, the size of it</h2>
+            <p>Anyone who has been before will warn you that the event is huge, but you don't understand it until you see it. The conference takes over several hotels on the Strip, and the distance between two rooms can be serious: for some sessions I walked almost 40 minutes.</p>
+
+            <p>Getting there isn't enough, either. Every session has to be booked in the event app, and seats run out fast. If the room is full, all you have left is the <em>walk-up line</em>, the queue for people without a reservation, and the hope that a few chairs free up. The first time, I was left outside. From then on I always showed up at least half an hour early.</p>
+
+            <p>Then there are the crowds. The keynote hall filled up quickly, and when I couldn't get in I watched from the Venetian theater, which looks like an Italian opera house, only bigger. What stuck with me from the keynotes, beyond the launches, was how the speakers held the room: they told stories and built tension instead of reading feature lists. I think that applies well beyond Las Vegas. How you tell a technical story matters as much as the story itself, whether you're on a stage, in a design review or in a meeting with a customer.</p>
+
+            <img src="../assets/blog/my-first-reinvent/keynote-hall.jpg"
+                alt="Rows of red chairs filling up in keynote hall D, with the stage screens in the distance"
+                loading="lazy" decoding="async" width="1000" height="1250">
+
+            <p>It was also the first re:Invent without a keynote from Werner Vogels, who for years set the bar for this kind of storytelling. I was sorry not to see him on stage, apart from a short cameo at the developer keynote: I'm a big fan of his, and <a href="https://thefrugalarchitect.com/" target="_blank" rel="noopener">The Frugal Architect</a> shapes how I approach my own work.</p>
+
+            <h2>Agents, everywhere</h2>
+            <p>If I had to sum up this re:Invent in one word, it would be <em>agents</em>: AI systems that act on their own, calling APIs, opening tickets, changing infrastructure.</p>
+
+            <p>The keynotes kept coming back to them. Among the <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">main launches</a>:</p>
+            <ul>
+                <li><a href="https://aws.amazon.com/greenlight/" target="_blank" rel="noopener">AWS Greenlight</a> (preview) uses automated reasoning to turn rules written in natural language into deterministic controls on what an agent can do. The rules are enforced outside the agent, so the agent can't argue its way around them.</li>
+                <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/" target="_blank" rel="noopener">IAM for agents</a> (preview) gives each agent its own verifiable identity, so you know which agent did what.</li>
+                <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener">Amazon Bedrock Gateway</a> (gated preview) centralizes access to models and lets admins set dollar spending limits per user, group or IAM role.</li>
+                <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/" target="_blank" rel="noopener">AWS Context</a> (generally available) builds a map of business terms, rules and data that agents can query to understand how a company works.</li>
+            </ul>
+
+            <p>AWS also introduced <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo</a>, an open-weights model built for software development, and <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/" target="_blank" rel="noopener">AWS Ops Agent</a>, the evolution of what used to be called AWS DevOps Agent.</p>
+
+            <p>I left those keynotes excited and skeptical at the same time. Part of the skepticism came from the stage itself: Swami Sivasubramanian admitted that many companies still struggle to take agents from demo to production. Then there's the bill. An agent that works on its own also burns tokens on its own, and it's no accident that spending limits and model routing were among the launches. Agents are becoming part of the solutions we design, on top of being a tool we use to design them, and that changes our work, especially with customers.</p>
+
+            <p>One question has been following me for a while: how do we combine what we know with what agents can do? If we hand everything to AI, do we slowly lose the skills that made us useful in the first place? I don't think there's one answer for everyone. Somewhere there's a point where people and AI work best together, and finding it is now part of the job.</p>
+
+            <p>On transparency, my mind is made up. Until recently, many of us were almost embarrassed to admit we used AI at work. I think that has to change: with customers, how we use it should be governed and openly declared, because if agents become part of the solution, the people who trust us with it have a right to know which parts the agents built.</p>
+
+            <h2>After the labs, the conversations</h2>
+            <p>I went to a lot of sessions, some hands-on, some where I just listened. Four stood out. The first, on <a href="https://aws.amazon.com/s3/features/tables/" target="_blank" rel="noopener">Amazon S3 Tables</a>, showed how to build a fully managed data lake with Apache Iceberg tables on Amazon S3, leaving compaction and maintenance to AWS. Still on storage, I attended one on using <a href="https://aws.amazon.com/backup/" target="_blank" rel="noopener">AWS Backup</a> to defend against ransomware. The other two were about security: one on deploying <a href="https://aws.amazon.com/network-firewall/" target="_blank" rel="noopener">AWS Network Firewall</a>, the other on detecting and handling malicious files with <a href="https://aws.amazon.com/guardduty/" target="_blank" rel="noopener">Amazon GuardDuty</a> Malware Protection.</p>
+
+            <p>Those last two were the most interesting, and the credit goes to the people running them more than to the labs, which were fairly simple and linear. I brought questions from my day-to-day work, and I learned more from their answers than from any slide that week.</p>
+
+            <p>I won't repeat everything they told me, but one piece of advice keeps coming back to me: when you choose a solution, weigh the pros and cons and go for what's best for the customer, even when it's not the easiest path for you. It sounds obvious, but with a deadline approaching it's easy to lose sight of, and hearing it from an AWS specialist gave it extra weight.</p>
+
+            <p>The conversations didn't stop at the labs. When the noise of the event got to be too much, I retreated to the Community Lounge, the space set aside for the community. I met people there from every kind of background, and it became my quiet corner, and a good place to talk to people.</p>
+
+            <h2>Nine people, one table at Sushi Samba</h2>
+            <p>There were nine of us, a slightly crazy and very loud group. On the night we arrived, wrecked by jet lag, we went to dinner at Sushi Samba, a beSharp ritual for years now.</p>
+
+            <img src="../assets/blog/my-first-reinvent/sushi-samba.jpg"
+                alt="The Sushi Samba bar in Las Vegas, glowing under a painted sky ceiling" loading="lazy"
+                decoding="async" width="1200" height="900">
+
+            <p>The evenings out that week showed me sides of my colleagues I had never seen at the office, and brought us closer in a way the daily routine rarely allows. If I enjoyed the week as much as I did, it's mostly thanks to them.</p>
+
+            <h2>What I'd tell a first-timer</h2>
+            <ol>
+                <li>Plan your days around hands-on workshops and people. The launches can wait for the recordings; conversations with the people who build the services only happen in person.</li>
+                <li>Bring a real problem with you. The best answers I got started from questions that came out of my own work.</li>
+                <li>Leave early. Between the distances on the Strip and the risk of losing your seat, half an hour of margin is the minimum.</li>
+                <li>Watch the keynotes for how they're told, too. Study how the speakers build the story and steal the technique for your next one.</li>
+                <li>Watch out for jet lag. If you can, arrive a day early. Otherwise, get ready to meet the Venetian casino at 5 a.m.</li>
+            </ol>
+
+            <h2>What I'm taking home</h2>
+            <p>The trip has a cost, and not only in plane tickets and hotels: it's also a week away from your projects. Jet lag was my worst enemy (three hours of sleep a night isn't a pace I could keep up for long), and the dry desert air, combined with air conditioning on full blast, takes its toll. If all you care about is the launches, you can watch them from your desk and sleep in your own bed.</p>
+
+            <p>For me it was worth it anyway. What doesn't come through online is the feeling of being surrounded by people from all over the world who speak your technical language, in a city where you can find a coffee at 3 a.m. if you need one. I left with a pile of notes, but what I remember best are the unexpected chats after the labs and the few words with my colleagues at the end of each day.</p>
+
+            <p>I also brought home two questions I can't answer on my own. Where is the line between working <em>with</em> AI and leaning on it too much? And how do we turn the transparency we owe to the people who trust us with their projects into everyday practice? If the answers come, they'll come from conversations like the ones I had in Las Vegas, and I plan to keep having them with colleagues and customers.</p>
+        </article>
+    </main>
+    <footer class="wrap">
+        <p>© 2026 ALESSANDRO GALLO</p>
+        <p><a href="https://www.linkedin.com/in/alessandro-gallo-cassarino/" rel="me">LINKEDIN</a> / <a href="https://github.com/beAle01" rel="me">GITHUB</a> / <a href="https://blog.besharp.it/author/alessandro-gallo/">PROUD2BECLOUD</a> / <a href="../feed.xml">RSS</a> / NO COOKIES.</p>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
