@@ -1,6 +1,6 @@
 # 104.5
 
-Static personal site for GitHub Pages.
+Static personal site for GitHub Pages, live at https://alessandrogallo.eu.org.
 
 ## Local preview
 
